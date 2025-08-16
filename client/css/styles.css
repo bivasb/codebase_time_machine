@@ -820,6 +820,48 @@ body::before {
   padding-top: 1rem;
 }
 
+/* Repo Chat Section */
+.repo-chat-section {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.repo-chat-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--retro-blue);
+  color: white;
+  border: 2px solid var(--border-dark);
+  border-radius: var(--border-radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+  font-family: 'Courier Prime', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.repo-chat-toggle-btn:hover {
+  background: var(--retro-orange);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.repo-chat-container {
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border);
+  max-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
 .chat-toggle-btn {
   display: flex;
   align-items: center;

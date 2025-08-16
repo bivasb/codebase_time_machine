@@ -71,6 +71,11 @@ class CodebaseTimeMachine {
     this.setLoadingState(true);
     this.hideResults();
     
+    // Reset repo chat for new analysis
+    if (window.resetRepoChat) {
+      window.resetRepoChat();
+    }
+    
     try {
       const startTime = Date.now();
       const response = await this.makeRequest('/api/analyze', {
@@ -177,6 +182,12 @@ class CodebaseTimeMachine {
         hasGitData: !!data.gitData,
         hasHistory: !!(data.gitData && data.gitData.history)
       });
+    }
+    
+    // Initialize repo chat with git data
+    if (data.gitData && window.initializeRepoChat) {
+      console.log('Initializing repo chat with git data');
+      window.initializeRepoChat(data.gitData);
     }
     
     // Show results with animation

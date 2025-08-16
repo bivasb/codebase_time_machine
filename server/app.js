@@ -86,6 +86,34 @@ app.post('/api/commit-chat', async (req, res) => {
   }
 });
 
+app.post('/api/repo-chat', async (req, res) => {
+  try {
+    const { question, gitData } = req.body;
+    
+    if (!question || !gitData) {
+      return res.status(400).json({ 
+        error: 'Question and repository data are required' 
+      });
+    }
+
+    console.log(`Repo chat query: ${question} for repository ${gitData.repository?.name || 'unknown'}`);
+
+    // Use the original gitData structure that Claude service expects
+    const analysis = await queryClaude(question, gitData, false);
+    
+    res.json({
+      success: true,
+      answer: analysis.answer,
+      timestamp: new Date().toISOString()
+    });
+  } catch (error) {
+    console.error('Repo chat error:', error);
+    res.status(500).json({ 
+      error: error.message || 'Failed to process repository chat query'
+    });
+  }
+});
+
 app.get('/api/health', (req, res) => {
   res.json({ status: 'healthy', timestamp: new Date().toISOString() });
 });
