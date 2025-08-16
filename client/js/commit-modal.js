@@ -93,11 +93,16 @@ class CommitModal {
 
   populateFiles(files) {
     const filesContainer = document.getElementById('modal-commit-files');
+    const filesCountBadge = document.getElementById('files-count-badge');
     
     if (!files || files.length === 0) {
       filesContainer.innerHTML = '<p class="text-muted">No file changes available</p>';
+      filesCountBadge.textContent = '0';
       return;
     }
+
+    // Update the count badge
+    filesCountBadge.textContent = files.length;
 
     filesContainer.innerHTML = files.map(file => `
       <div class="file-item">
@@ -327,7 +332,7 @@ class CommitModal {
     typingDiv.innerHTML = `
       <div class="message-bubble assistant">
         <div class="typing-indicator">
-          <span>Claude is thinking</span>
+          <span>Git whisperer is thinking</span>
           <div class="typing-dots">
             <div class="typing-dot"></div>
             <div class="typing-dot"></div>
@@ -370,4 +375,21 @@ window.toggleCommitChat = () => {
 
 window.sendCommitChat = () => {
   commitModal.sendChat();
+};
+
+window.toggleFilesSection = () => {
+  const filesContainer = document.getElementById('modal-commit-files');
+  const dropdownArrow = document.getElementById('files-dropdown-arrow');
+  
+  if (filesContainer && dropdownArrow) {
+    const isCollapsed = filesContainer.classList.contains('collapsed');
+    
+    if (isCollapsed) {
+      filesContainer.classList.remove('collapsed');
+      dropdownArrow.classList.remove('rotated');
+    } else {
+      filesContainer.classList.add('collapsed');
+      dropdownArrow.classList.add('rotated');
+    }
+  }
 };

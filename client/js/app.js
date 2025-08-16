@@ -162,6 +162,9 @@ class CodebaseTimeMachine {
     // Display analysis with markdown-like formatting
     this.elements.analysis.innerHTML = this.formatAnalysis(data.analysis.answer);
     
+    // Store analysis content for maximize functionality
+    window.currentAnalysisContent = data.analysis.answer;
+    
     // Initialize timeline if we have git data
     console.log('Timeline object:', this.timeline);
     console.log('Git data:', data.gitData);
@@ -233,6 +236,30 @@ class CodebaseTimeMachine {
   setTimeline(timeline) {
     this.timeline = timeline;
   }
+
+  // Maximize Analysis Functions
+  maximizeAnalysis() {
+    const maximizeModal = document.getElementById('maximize-modal');
+    const maximizeContent = document.getElementById('maximize-analysis-content');
+    
+    if (window.currentAnalysisContent) {
+      maximizeContent.innerHTML = this.formatAnalysis(window.currentAnalysisContent);
+      maximizeModal.classList.remove('hidden');
+      maximizeModal.classList.add('fade-in');
+      
+      // Prevent body scroll
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  closeMaximizeModal() {
+    const maximizeModal = document.getElementById('maximize-modal');
+    maximizeModal.classList.add('hidden');
+    maximizeModal.classList.remove('fade-in');
+    
+    // Restore body scroll
+    document.body.style.overflow = '';
+  }
 }
 
 // Initialize the application
@@ -240,3 +267,7 @@ const app = new CodebaseTimeMachine();
 
 // Expose app globally for timeline integration
 window.timeMachineApp = app;
+
+// Global functions for HTML onclick handlers
+window.maximizeAnalysis = () => app.maximizeAnalysis();
+window.closeMaximizeModal = () => app.closeMaximizeModal();

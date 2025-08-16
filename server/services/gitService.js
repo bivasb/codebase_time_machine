@@ -34,6 +34,29 @@ function getRepoKey(repoUrl) {
   return crypto.createHash('md5').update(repoUrl).digest('hex');
 }
 
+async function findExistingRepoByName(repoName, cache) {
+  // Check if any cached repository has this name as a substring
+  for (const [key, cachedRepo] of Object.entries(cache)) {
+    if (cachedRepo.name && cachedRepo.name.toLowerCase() === repoName.toLowerCase()) {
+      // Check if the cached repo path still exists
+      if (await fs.exists(cachedRepo.path)) {
+        console.log(`Found existing repository by name match: ${cachedRepo.name} at ${cachedRepo.path}`);
+        return { key, repo: cachedRepo };
+      }
+    }
+    
+    // Also check if the repo name is a substring of the cached repo directory name
+    if (cachedRepo.path) {
+      const dirName = path.basename(cachedRepo.path).toLowerCase();
+      if (dirName.includes(repoName.toLowerCase()) && await fs.exists(cachedRepo.path)) {
+        console.log(`Found existing repository by directory name match: ${dirName} contains ${repoName} at ${cachedRepo.path}`);
+        return { key, repo: cachedRepo };
+      }
+    }
+  }
+  return null;
+}
+
 async function cleanupRepo(repoPath) {
   try {
     await fs.remove(repoPath);
@@ -81,6 +104,7 @@ async function analyzeGitHistory(repoUrl) {
     const cache = await getRepoCache();
     let repoPath;
     let shouldClone = true;
+    let actualRepoKey = repoKey;
     
     if (cache[repoKey]) {
       repoPath = cache[repoKey].path;
@@ -118,6 +142,20 @@ async function analyzeGitHistory(repoUrl) {
         // Cached path doesn't exist anymore
         delete cache[repoKey];
       }
+    } else {
+      // If not found by exact key, try to find by repository name substring
+      const existingRepo = await findExistingRepoByName(repoName, cache);
+      if (existingRepo) {
+        console.log(`Using existing repository found by name matching: ${existingRepo.repo.name}`);
+        repoPath = existingRepo.repo.path;
+        actualRepoKey = existingRepo.key;
+        
+        // Update the URL in case it's different but points to same repo
+        cache[actualRepoKey].url = repoUrl;
+        cache[actualRepoKey].lastAccessed = new Date().toISOString();
+        await saveRepoCache(cache);
+        shouldClone = false;
+      }
     }
     
     if (shouldClone) {
@@ -139,7 +177,7 @@ async function analyzeGitHistory(repoUrl) {
       await saveRepoCache(cache);
     } else {
       // Update last accessed time
-      cache[repoKey].lastAccessed = new Date().toISOString();
+      cache[actualRepoKey].lastAccessed = new Date().toISOString();
       await saveRepoCache(cache);
     }
     
@@ -225,7 +263,7 @@ async function analyzeGitHistory(repoUrl) {
     if (repoPath) {
       await cleanupRepo(repoPath);
       const cache = await getRepoCache();
-      delete cache[repoKey];
+      delete cache[actualRepoKey || repoKey];
       await saveRepoCache(cache);
     }
     throw new Error(`Failed to analyze git history: ${error.message}`);

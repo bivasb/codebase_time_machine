@@ -49,7 +49,14 @@
                 </div>
                 
                 <div class="analysis-container">
-                    <h3>Analysis</h3>
+                    <div class="analysis-header">
+                        <h3>Analysis</h3>
+                        <button id="maximize-analysis-btn" class="maximize-btn" onclick="maximizeAnalysis()" title="Maximize Analysis">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                            </svg>
+                        </button>
+                    </div>
                     <div id="analysis" class="analysis-content"></div>
                 </div>
                 
@@ -110,8 +117,14 @@
                 </div>
                 
                 <div class="commit-section">
-                    <h3>Files Changed</h3>
-                    <div id="modal-commit-files" class="commit-files"></div>
+                    <div class="section-header" onclick="toggleFilesSection()">
+                        <h3>Files Changed</h3>
+                        <span class="files-count" id="files-count-badge"></span>
+                        <svg class="dropdown-arrow" id="files-dropdown-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6,9 12,15 18,9"></polyline>
+                        </svg>
+                    </div>
+                    <div id="modal-commit-files" class="commit-files collapsible-content"></div>
                 </div>
                 
                 <div class="commit-section">
@@ -145,6 +158,27 @@
                         </button>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Maximize Analysis Modal -->
+    <div id="maximize-modal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeMaximizeModal()"></div>
+        <div class="modal-content maximize-modal-content">
+            <button class="modal-close-btn" onclick="closeMaximizeModal()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            
+            <div class="maximize-modal-header">
+                <h2>🤖 Git Whisperer Analysis</h2>
+            </div>
+            
+            <div class="maximize-modal-body">
+                <div id="maximize-analysis-content" class="analysis-content maximize-content"></div>
             </div>
         </div>
     </div>
