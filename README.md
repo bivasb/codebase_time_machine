@@ -1,5 +1,17 @@
 # Codebase Time Machine
 
+**Understand how a software system evolved, not just what it looks like today.**
+
+For engineering teams and software architects.
+
+## How it works
+
+```text
+Git history → Claude analysis → interactive D3 timeline
+```
+
+> Use repositories you are authorized to analyze; review model output.
+
 Navigate any codebase through time, understanding evolution of features and architectural decisions.
 
 ## Features
@@ -78,3 +90,7 @@ codebase-time-machine/
 │   └── index.html
 └── .env                     # Environment variables
 ```
+
+---
+
+Explore more AI and engineering projects on [Bibhash Biswas's GitHub profile](https://github.com/bivasb).
