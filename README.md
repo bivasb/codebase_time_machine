@@ -6,8 +6,15 @@ For engineering teams and software architects.
 
 ## How it works
 
-```text
-Git history → Claude analysis → interactive D3 timeline
+```mermaid
+flowchart TD
+    A[Repository URL and question] --> B[Express server]
+    B --> C[Git history extraction]
+    C --> D[Claude analysis]
+    C --> E[D3 commit timeline]
+    D --> F[Explanations and insights]
+    E --> G[Interactive browser view]
+    F --> G
 ```
 
 > Use repositories you are authorized to analyze; review model output.
@@ -33,12 +40,13 @@ Navigate any codebase through time, understanding evolution of features and arch
 
 1. **Install Dependencies**
    ```bash
-   cd server
+   git clone https://github.com/bivasb/codebase_time_machine.git
+   cd codebase_time_machine/server
    npm install
    ```
 
 2. **Environment Configuration**
-   - Copy `.env` file and add your Claude API key:
+   - Create a local, untracked `.env` file in the server directory and add your own Claude API key:
    ```
    CLAUDE_API_KEY=your_claude_api_key_here
    PORT=8004
@@ -46,8 +54,7 @@ Navigate any codebase through time, understanding evolution of features and arch
 
 3. **Start the Application**
    ```bash
-   # Start backend server
-   cd server
+   # From the server directory
    npm start
    
    # Frontend will be served at http://localhost:8004
